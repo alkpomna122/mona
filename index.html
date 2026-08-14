@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mona | زهرة دابق • طبيبة المستقبل ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #050811;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding: 15px;
+        }
+        .bg-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0, 184, 148, 0.2) 0%, rgba(0,0,0,0) 70%);
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        .main-card {
+            background: rgba(18, 24, 36, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 184, 148, 0.4);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+            width: 100%;
+            max-width: 520px;
+            padding: 30px 20px;
+            z-index: 10;
+            position: relative;
+            text-align: center;
+        }
+        .badge {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.3);
+        }
+        /* الاسم المتحرك بأشكال متوهجة وجذابة */
+        .animated-name {
+            font-size: 40px;
+            font-weight: 900;
+            margin: 5px 0;
+            background: linear-gradient(45deg, #00b894, #0984e3, #00cec9, #ffeaa7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: nameGlow 5s ease infinite;
+        }
+        @keyframes nameGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .subtitle {
+            font-size: 15px;
+            color: #ffeaa7;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        /* واجهة تحفيزية هادئة */
+        .romantic-banner {
+            background: linear-gradient(135deg, rgba(0, 184, 148, 0.1), rgba(9, 132, 227, 0.05));
+            border: 1px solid rgba(0, 184, 148, 0.3);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #55efc4;
+            line-height: 1.6;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+        }
+        /* الشريط المتحرك بالعكس لسهولة القراءة */
+        .ticker-container {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 12px 0;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .ticker-text {
+            display: inline-block;
+            font-size: 14px;
+            color: #ffeaa7;
+            font-weight: bold;
+            animation: tickerMoveReverse 22s linear infinite;
+        }
+        @keyframes tickerMoveReverse {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .message-display {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 14px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #f1f2f6;
+            border-right: 4px solid #00b894;
+            margin-bottom: 20px;
+            min-height: 95px;
+            text-align: right;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+        }
+        .action-btn {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 184, 148, 0.3);
+            width: 100%;
+        }
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+        .floating-element {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+            z-index: 1;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="main-card">
+        <div class="badge">منصة الإلهام والنجاح • الدكتورة منى 🩺</div>
+        <div class="animated-name">منى</div>
+        <div class="subtitle">زهرة دابق • عقل مبدع وطبيبة المستقبل ✨</div>
+
+        <!-- واجهة تحفيزية هادئة -->
+        <div class="romantic-banner">
+            ✨ العزيمة الصادقة والعمل الجاد هما مفتاح كل نجاح عظيم..<br>
+            خطوة بخطوة نحو تحقيق أسمى وأرقى الأهداف الطبية والإنسانية.
+        </div>
+
+        <!-- الشريط المتحرك بالعكس -->
+        <div class="ticker-container">
+            <div class="ticker-text">
+                🌟 الدكتورة منى • زهرة دابق • نحو مستقبل مشرق يملؤه النجاح، التميز، والإنجازات العظيمة في ميدان الطب والإنسانية 💡 اصنعي الفرق وكوني دائماً في القمة 🚀
+            </div>
+        </div>
+
+        <!-- صندوق النصائح والمديح والتفاؤل -->
+        <div class="message-display" id="adviceMessage">
+            يا زهرة دابق، إن شغفكِ واجتهادكِ في درب الطب يعكسان نقاء معدنكِ وعمق تفكيركِ؛ ثقي دائماً بأن كل جهد تبذلونه اليوم سيثمر نجاحاً عظيماً غداً.
+        </div>
+
+        <button class="action-btn" onclick="nextAdviceNote()">اضغطي هنا لاستعراض نصيحة أو عبارة تحفيزية جديدة 💡</button>
+    </div>
+
+    <script>
+        // مكتبة متكاملة للسيادة، المديح المهني، النصائح، وعبارات التفاؤل والتحفيز
+        const adviceNotes = [
+            "يا زهرة دابق، إن شغفكِ واجتهادكِ في درب الطب يعكسان نقاء معدنكِ وعمق تفكيركِ؛ ثقي دائماً بأن كل جهد تبذلونه اليوم سيثمر نجاحاً عظيماً غداً.",
+            "التفوق ليس مجرد صدفة، بل هو ثمرة للصبر، المذاكرة الذكية، والإيمان المطلق بقدراتكِ العالية يا دكتورة منى.",
+            "اجعلي هدفكِ سامياً، ولا تقبلي بأقل من القمة؛ فطموحكِ الطبي هو رسالة إنسانية نبيلة تستحق كل التعب والاجتهاد.",
+            "الثقة بالنفس هي أول خطوة نحو النجاح الحقيقي؛ أنتِ تمتلكين عقلاً راجحاً وقدرة فريدة على تجاوز كل التحديات.",
+            "لا تقلقي من صعوبة الكتب أو ضغط الدراسة، فكل صفحة تقرأينها تقربكِ خطوة إضافية نحو تحقيق حلمك الأبيض.",
+            "النجاح العظيم لا يأتي من فراغ، بل يصنعه أولئك الذين يستيقظون بإصرار ويواصلون السير رغم كل العقبات.",
+            "يا طبيبة المستقبل، تذكري دائماً أن الأثر الجميل الذي ستتركينه في قلوب مرضاكِ مستقبلاً هو أعظم إنجاز في الحياة.",
+            "دعي الأمل يضيء عتمة أي ضغط دراسي، واجعلي الابتسامة رفيقتكِ؛ فالقادم أجمل بكثير مما تتخيلين.",
+            "العقل الذكي والمجتهد مثل عقلكِ يا منى قادر على تحويل الصعاب إلى إنجازات يفتخر بها الجميع.",
+            "خطواتكِ الثابتة اليوم نحو العلم والمعرفة هي التي تبني جدار مستقبلكِ المشرق والمميز.",
+            "كوني فخورة بنفسكِ دائماً، وبكل خطوة تقدمين فيها نحو الأمام في طريقكِ العلمي والإنساني.",
+            "التفاؤل هو وقود الروح؛ استمري في السعي بعزيمة، فكل تعب اليوم سيتحول إلى فرحة عارمة غداً.",
+            "التميز ليس أسلوب حياة فحسب، بل هو عادة يومية تصنعينها بتركيزكِ واجتهادكِ المستمر.",
+            "مهما كانت التحديات، تذكري دائماً أنكِ تملكين من الذكاء والإرادة ما يكفي لتجاوزها والوصول إلى أهدافكِ.",
+            "اقرئي بحب، وتعلمي بشغف، واعلمي أن العلم الذي تحصيلنه اليوم هو سلاحكِ الأقوى في المستقبل.",
+            "النصيحة الأهم: لا تتوقفي أبداً عن الإيمان بنفسكِ، فمن يؤمن بطاقاته يصنع المعجزات.",
+            "يا زهرة دابق، اسمكِ مقرون دائماً بالتميز والنجاح؛ فلا ترضي سوى بأن تكوني في المركز الأول.",
+            "كل صعود قمة يتطلب جهداً ومثابرة، وأنتِ أهل لكل تحدٍ وخوض كل غمار بنجاح.",
+            "اصنعي من أخطائكِ دروساً، ومن نجاحاتكِ دافعاً إضافياً لمواصلة الطريق نحو قمة المجد.",
+            "إن الله لا يضيع أجر من أحسن عملاً؛ فاجتهدي وتوكلي على الله، وسترين نتائج مبهرة تفرح قلبكِ."
+        ];
+
+        let lastIndex = -1;
+        function nextAdviceNote() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * adviceNotes.length);
+            } while (randomIndex === lastIndex);
+            
+            lastIndex = randomIndex;
+            document.getElementById('adviceMessage').innerText = adviceNotes[randomIndex];
+        }
+
+        // تأثير تساقط العناصر التحفيزية والإيجابية بسلاسة وخفة تامة
+        function createFloatingElements() {
+            const icons = ['🌟', '💡', '📚', '🩺', '✨', '🚀', '🌿', '🎯'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('floating-element');
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = Math.random() * window.innerWidth + 'px';
+                el.style.fontSize = (Math.random() * 14 + 16) + 'px';
+                el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                document.body.appendChild(el);
+
+                setTimeout(() => {
+                    el.remove();
+                }, 6000);
+            }, 500);
+        }
+        createFloatingElements();
+    </script>
+
+</body>
+</html>
