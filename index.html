@@ -173,6 +173,19 @@
             color: #fecaca;
         }
 
+        .btn-whatsapp {
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            color: #bbf7d0;
+            transition: all 0.25s ease;
+        }
+        .btn-whatsapp:hover {
+            background: rgba(34, 197, 94, 0.26);
+            border-color: rgba(74, 222, 128, 0.7);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
         .quote-text { transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
         .quote-exit { opacity: 0; transform: translateY(10px) scale(0.98); }
         .quote-enter { opacity: 1; transform: translateY(0) scale(1); }
@@ -230,6 +243,7 @@
             }
             #gift-card-box .name-glow,
             #gift-quote-text,
+            #gift-note-print,
             #gift-date,
             #gift-card-box p {
                 color: #0f172a !important;
@@ -296,6 +310,16 @@
                 <i class="fa-solid fa-star text-[var(--accent-color)]"></i>
                 <span id="tap-counter" class="font-bold">0</span>
             </div>
+
+            <div class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/85" title="نسبة استكشاف الرسائل">
+                <i class="fa-solid fa-compass text-[var(--accent-color)]"></i>
+                <span id="explored-badge" class="font-bold">0%</span>
+            </div>
+
+            <button type="button" id="sound-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="تشغيل أو كتم النغمة الهادئة">
+                <i id="sound-icon" class="fa-solid fa-volume-xmark text-white/70"></i>
+                <span id="sound-label" class="hidden sm:inline">صامت</span>
+            </button>
 
             <button type="button" id="open-secret-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="الرسالة السرية">
                 <i id="secret-lock-icon" class="fa-solid fa-lock text-[var(--accent-color)]"></i>
@@ -436,6 +460,16 @@
                     <span>نسخ</span>
                 </button>
 
+                <button type="button" id="share-quote-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer" title="مشاركة العبارة الحالية">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+
+                <a id="whatsapp-quote-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-3.5 py-2.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer" title="مراسلة واتساب على +963996372761">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>راسليني</span>
+                </a>
+
                 <button type="button" id="auto-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer">
                     <i id="auto-icon" class="fa-solid fa-play"></i>
                     <span id="auto-label">تلقائي</span>
@@ -481,10 +515,16 @@
                 مهما طال التعب ومهما باعدت الأيام، يظل حضوركِ في بالي أهدأ مكان وأجمل ذكرى. لا تحتاجين أن تثبتي شيئاً لأحد؛ جمالكِ وصدقكِ يكفيان.
             </p>
             <p class="text-sm font-cairo font-semibold text-[var(--accent-color)]">— من محبك</p>
-            <button type="button" id="copy-secret-btn" class="btn-glass px-5 py-2.5 rounded-full text-xs sm:text-sm text-white/90 inline-flex items-center gap-2 cursor-pointer">
-                <i class="fa-regular fa-copy"></i>
-                <span>نسخ الرسالة</span>
-            </button>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="copy-secret-btn" class="btn-glass px-5 py-2.5 rounded-full text-xs sm:text-sm text-white/90 inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ الرسالة</span>
+                </button>
+                <a id="whatsapp-secret-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-5 py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>راسليني</span>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -533,8 +573,14 @@
             <h2 id="gift-title" class="font-amiri text-4xl font-bold name-glow">منى — نجمة الشمال</h2>
             <p class="text-xs text-white/65">2004 • <span id="gift-date"></span></p>
 
-            <div class="py-5 px-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="py-5 px-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
                 <p id="gift-quote-text" class="font-amiri text-2xl sm:text-3xl leading-relaxed text-white/95 no-clip-text"></p>
+                <p id="gift-note-print" class="hidden font-amiri text-lg text-[var(--accent-secondary)]"></p>
+            </div>
+
+            <div class="no-print text-right">
+                <label for="gift-note-input" class="block text-xs text-white/70 mb-1.5">ملاحظة إهداء قصيرة (اختيارية)</label>
+                <input id="gift-note-input" type="text" maxlength="140" placeholder="اكتبي سطراً إضافياً قبل الطباعة أو الإرسال..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[var(--accent-color)]">
             </div>
 
             <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -546,6 +592,10 @@
                     <i class="fa-regular fa-copy"></i>
                     <span>نسخ نص الإهداء</span>
                 </button>
+                <a id="whatsapp-gift-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-5 py-2.5 rounded-full text-sm flex items-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>راسليني</span>
+                </a>
                 <button type="button" id="share-gift-btn" class="btn-glass px-5 py-2.5 rounded-full text-sm text-white/90 flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-share-nodes"></i>
                     <span>مشاركة</span>
@@ -779,6 +829,8 @@
             ...positiveQuotes.map((text, idx) => ({ id: `pos-${idx}`, cat: 'positive', catLabel: 'طاقة وامتنان', icon: 'fa-sun', text }))
         ];
 
+        const WHATSAPP_PHONE = '963996372761';
+
         /* =========================================================
            2. إدارة الحالة والتخزين
            ========================================================= */
@@ -841,9 +893,12 @@
         let resetArmed = false;
         let isWelcomeClosed = false;
         let isTabVisible = !document.hidden;
+        let soundEnabled = readStorageString('mona_pro_sound', '0') === '1';
+        let audioCtx = null;
         const AUTO_DURATION = 5500;
 
         let favorites = readStorageArray('mona_pro_favorites');
+        let exploredIds = new Set(readStorageArray('mona_pro_explored'));
         let tapCount = readStorageInt('mona_pro_tap_count', 0);
         let secretClicks = Math.min(SECRET_REQUIRED_CLICKS, Math.max(0, readStorageInt('mona_pro_secret_clicks', 0)));
         const savedThemeId = readStorageString('mona_pro_theme', 'teal');
@@ -859,6 +914,10 @@
         const catBadgeLabel = document.getElementById('cat-badge-label');
         const catBadgeIcon = document.getElementById('cat-badge-icon');
         const tapCounterEl = document.getElementById('tap-counter');
+        const exploredBadgeEl = document.getElementById('explored-badge');
+        const soundBtn = document.getElementById('sound-btn');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundLabel = document.getElementById('sound-label');
         const favCountBadge = document.getElementById('fav-count-badge');
         const favIcon = document.getElementById('fav-icon');
         const dailyQuoteEl = document.getElementById('daily-quote');
@@ -877,12 +936,15 @@
         const secretModal = document.getElementById('secret-modal');
         const closeSecretBtn = document.getElementById('close-secret-btn');
         const copySecretBtn = document.getElementById('copy-secret-btn');
+        const whatsappSecretBtn = document.getElementById('whatsapp-secret-btn');
 
         const nextBtn = document.getElementById('next-btn');
         const prevBtn = document.getElementById('prev-btn');
         const randomBtn = document.getElementById('random-btn');
         const favBtn = document.getElementById('fav-btn');
         const copyBtn = document.getElementById('copy-btn');
+        const shareQuoteBtn = document.getElementById('share-quote-btn');
+        const whatsappQuoteBtn = document.getElementById('whatsapp-quote-btn');
         const copyDailyBtn = document.getElementById('copy-daily-btn');
         const autoBtn = document.getElementById('auto-btn');
         const autoIcon = document.getElementById('auto-icon');
@@ -905,9 +967,79 @@
         const closeGiftBtn = document.getElementById('close-gift-btn');
         const printGiftBtn = document.getElementById('print-gift-btn');
         const copyGiftBtn = document.getElementById('copy-gift-btn');
+        const whatsappGiftBtn = document.getElementById('whatsapp-gift-btn');
         const shareGiftBtn = document.getElementById('share-gift-btn');
         const giftQuoteText = document.getElementById('gift-quote-text');
+        const giftNoteInput = document.getElementById('gift-note-input');
+        const giftNotePrint = document.getElementById('gift-note-print');
         const giftDate = document.getElementById('gift-date');
+
+        function buildWhatsAppUrl(message) {
+            return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+        }
+
+        function updateWhatsAppLinks() {
+            const current = filteredQuotes[currentIndex];
+            const quoteMsg = current
+                ? `راسليني\n${current.text}\n— منى | نجمة الشمال (2004)`
+                : 'راسليني';
+            whatsappQuoteBtn.href = buildWhatsAppUrl(quoteMsg);
+
+            const secretMsg = 'راسليني\nرسالة سرّية — منى (2004)';
+            whatsappSecretBtn.href = buildWhatsAppUrl(secretMsg);
+
+            const note = giftNoteInput.value.trim();
+            const giftMsg = [
+                'راسليني',
+                `بطاقة إهداء — منى (2004)`,
+                giftQuoteText.textContent || (current ? current.text : ''),
+                note ? `ملاحظة: ${note}` : ''
+            ].filter(Boolean).join('\n');
+            whatsappGiftBtn.href = buildWhatsAppUrl(giftMsg);
+        }
+
+        function playGentleChime(freq = 587.33) {
+            if (!soundEnabled) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.46);
+            } catch {}
+        }
+
+        function syncSoundUI() {
+            soundIcon.className = soundEnabled
+                ? 'fa-solid fa-volume-high text-[var(--accent-color)]'
+                : 'fa-solid fa-volume-xmark text-white/70';
+            soundLabel.textContent = soundEnabled ? 'نغمة' : 'صامت';
+            soundBtn.classList.toggle('active-pill', soundEnabled);
+        }
+
+        function updateExploredUI() {
+            const pct = Math.min(100, Math.round((exploredIds.size / allQuotes.length) * 100));
+            exploredBadgeEl.textContent = `${pct}%`;
+            exploredBadgeEl.parentElement.title = `تم استكشاف ${exploredIds.size} من أصل ${allQuotes.length} رسالة`;
+        }
+
+        function markExplored(item) {
+            if (!item || exploredIds.has(item.id)) return;
+            exploredIds.add(item.id);
+            writeStorage('mona_pro_explored', JSON.stringify([...exploredIds]));
+            updateExploredUI();
+        }
 
         function applyBodyClasses() {
             const themeClass = themes[currentThemeIdx].className;
@@ -987,6 +1119,7 @@
 
         function openSecretModal() {
             pauseAutoPlay(true);
+            updateWhatsAppLinks();
             secretModal.classList.remove('hidden');
             secretModal.classList.add('flex');
         }
@@ -1011,6 +1144,7 @@
         function closeWelcome() {
             if (isWelcomeClosed) return;
             isWelcomeClosed = true;
+            playGentleChime(659.25);
             welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
             setTimeout(() => {
                 welcomeOverlay.classList.add('hidden');
@@ -1034,6 +1168,7 @@
             const item = filteredQuotes[index];
             if (!item) return;
             writeStorage('mona_pro_index', String(index));
+            markExplored(item);
 
             if (quoteAnimTimer) {
                 clearTimeout(quoteAnimTimer);
@@ -1048,6 +1183,7 @@
                 quoteDisplay.classList.remove('quote-exit');
                 quoteDisplay.classList.add('quote-enter');
                 updateFavUI();
+                updateWhatsAppLinks();
                 return;
             }
 
@@ -1060,6 +1196,7 @@
                 catBadgeLabel.textContent = item.catLabel;
                 catBadgeIcon.className = `fa-solid ${item.icon}`;
                 updateFavUI();
+                updateWhatsAppLinks();
                 quoteDisplay.classList.remove('quote-exit');
                 quoteDisplay.classList.add('quote-enter');
                 quoteAnimTimer = null;
@@ -1140,6 +1277,14 @@
             }
         }
 
+        soundBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            writeStorage('mona_pro_sound', soundEnabled ? '1' : '0');
+            syncSoundUI();
+            if (soundEnabled) playGentleChime(587.33);
+            showToast(soundEnabled ? 'تم تفعيل النغمة الهادئة' : 'تم كتم الصوت');
+        });
+
         document.querySelectorAll('.cat-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 currentCategory = btn.dataset.cat;
@@ -1175,6 +1320,7 @@
             currentIndex = (currentIndex + 1) % filteredQuotes.length;
             renderQuote(currentIndex);
             incrementTapCounter();
+            playGentleChime(523.25);
             const rect = nextBtn.getBoundingClientRect();
             createLightSparks(e?.clientX || rect.left + rect.width / 2, e?.clientY || rect.top + rect.height / 2, 15);
             if (autoPlayInterval) resetAutoProgress();
@@ -1183,6 +1329,7 @@
         function goPrev() {
             currentIndex = (currentIndex - 1 + filteredQuotes.length) % filteredQuotes.length;
             renderQuote(currentIndex);
+            playGentleChime(493.88);
             if (autoPlayInterval) resetAutoProgress();
         }
 
@@ -1199,6 +1346,7 @@
             currentIndex = newIdx;
             renderQuote(currentIndex);
             incrementTapCounter();
+            playGentleChime(659.25);
             const rect = randomBtn.getBoundingClientRect();
             createLightSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
             if (autoPlayInterval) resetAutoProgress();
@@ -1224,6 +1372,19 @@
         copyBtn.addEventListener('click', () => {
             const current = filteredQuotes[currentIndex];
             copyText(`${current.text}\n— منى | نجمة الشمال (2004)`, 'تم نسخ العبارة بنجاح');
+        });
+
+        shareQuoteBtn.addEventListener('click', async () => {
+            const current = filteredQuotes[currentIndex];
+            if (!current) return;
+            const payload = `${current.text}\n— منى | نجمة الشمال (2004)`;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: 'رسالة إلى منى', text: payload });
+                    return;
+                } catch {}
+            }
+            copyText(payload, 'تم نسخ العبارة للمشاركة');
         });
 
         copyDailyBtn.addEventListener('click', () => {
@@ -1316,10 +1477,28 @@
                 card.innerHTML = `
                     <div class="flex items-center justify-between text-[11px] text-[var(--accent-color)]">
                         <span><i class="fa-solid ${item.icon} ml-1"></i>${item.catLabel}</span>
-                        <button type="button" data-remove="${item.id}" class="text-white/50 hover:text-red-300 transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                        <div class="flex items-center gap-3">
+                            <button type="button" data-open="${item.id}" class="text-[var(--accent-color)] hover:underline transition cursor-pointer">فتح في البطاقة</button>
+                            <button type="button" data-remove="${item.id}" class="text-white/50 hover:text-red-300 transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
                     </div>
                     <p class="font-amiri text-lg text-white/95 leading-relaxed no-clip-text">${item.text}</p>
                 `;
+                card.querySelector('[data-open]').addEventListener('click', () => {
+                    currentCategory = 'all';
+                    currentMood = 'all';
+                    writeStorage('mona_pro_cat', 'all');
+                    writeStorage('mona_pro_mood', 'all');
+                    syncFilterButtons();
+                    rebuildFilteredQuotes(false);
+                    const targetIdx = filteredQuotes.findIndex(q => q.id === item.id);
+                    currentIndex = targetIdx >= 0 ? targetIdx : 0;
+                    renderQuote(currentIndex, true);
+                    disarmResetConfirm();
+                    favsModal.classList.add('hidden');
+                    favsModal.classList.remove('flex');
+                    showToast('تم فتح العبارة في البطاقة');
+                });
                 card.querySelector('[data-remove]').addEventListener('click', () => {
                     favorites = favorites.filter(f => f !== item.id);
                     writeStorage('mona_pro_favorites', JSON.stringify(favorites));
@@ -1343,17 +1522,20 @@
             disarmResetConfirm();
             tapCount = 0;
             secretClicks = 0;
+            exploredIds.clear();
             currentCategory = 'all';
             currentMood = 'all';
             currentIndex = 0;
 
             writeStorage('mona_pro_tap_count', '0');
             writeStorage('mona_pro_secret_clicks', '0');
+            writeStorage('mona_pro_explored', '[]');
             writeStorage('mona_pro_cat', 'all');
             writeStorage('mona_pro_mood', 'all');
             writeStorage('mona_pro_index', '0');
 
             tapCounterEl.textContent = '0';
+            updateExploredUI();
             updateSecretUI();
             syncFilterButtons();
             rebuildFilteredQuotes(false);
@@ -1393,11 +1575,20 @@
             }
         });
 
+        function syncGiftNotePreview() {
+            const note = giftNoteInput.value.trim();
+            giftNotePrint.textContent = note;
+            giftNotePrint.classList.toggle('hidden', !note);
+            updateWhatsAppLinks();
+        }
+        giftNoteInput.addEventListener('input', syncGiftNotePreview);
+
         openGiftBtn.addEventListener('click', () => {
             pauseAutoPlay(true);
             const current = filteredQuotes[currentIndex];
             giftQuoteText.textContent = current.text;
             giftDate.textContent = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            syncGiftNotePreview();
             giftModal.classList.remove('hidden');
             giftModal.classList.add('flex');
         });
@@ -1411,12 +1602,24 @@
                 giftModal.classList.remove('flex');
             }
         });
-        printGiftBtn.addEventListener('click', () => window.print());
+        printGiftBtn.addEventListener('click', () => {
+            syncGiftNotePreview();
+            window.print();
+        });
         copyGiftBtn.addEventListener('click', () => {
-            copyText(`بطاقة تقدير وغزل وإلهام — منى (نجمة الشمال • 2004)\n${giftDate.textContent}\n\n${giftQuoteText.textContent}`, 'تم نسخ نص بطاقة الإهداء');
+            const note = giftNoteInput.value.trim();
+            const text = [
+                `بطاقة تقدير وغزل وإلهام — منى (نجمة الشمال • 2004)`,
+                giftDate.textContent,
+                '',
+                giftQuoteText.textContent,
+                note ? `\nملاحظة: ${note}` : ''
+            ].join('\n');
+            copyText(text, 'تم نسخ نص بطاقة الإهداء');
         });
         shareGiftBtn.addEventListener('click', async () => {
-            const payload = `منى — نجمة الشمال (2004)\n\n${giftQuoteText.textContent}`;
+            const note = giftNoteInput.value.trim();
+            const payload = `منى — نجمة الشمال (2004)\n\n${giftQuoteText.textContent}${note ? `\n\n${note}` : ''}`;
             if (navigator.share) {
                 try {
                     await navigator.share({ title: 'إهداء إلى منى', text: payload });
@@ -1455,6 +1658,8 @@
                 closeWelcome();
                 return;
             }
+            const activeTag = document.activeElement?.tagName;
+            if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
             const isModalOpen = !favsModal.classList.contains('hidden') || !giftModal.classList.contains('hidden') || !secretModal.classList.contains('hidden') || !isWelcomeClosed;
             if (isModalOpen) return;
             if (e.code === 'Space') {
@@ -1551,7 +1756,9 @@
             applyBodyClasses();
             syncFontButtons();
             syncFilterButtons();
+            syncSoundUI();
             updateSecretUI();
+            updateExploredUI();
             tapCounterEl.textContent = tapCount;
             const daySeed = new Date().getDate() + new Date().getMonth() * 31;
             dailyQuoteEl.textContent = allQuotes[daySeed % allQuotes.length].text;
