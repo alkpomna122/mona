@@ -119,9 +119,9 @@
             word-break: normal;
         }
 
-        .font-size-sm #quote-display { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
-        .font-size-md #quote-display { font-size: clamp(1.6rem, 3.2vw, 2.15rem); }
-        .font-size-lg #quote-display { font-size: clamp(1.9rem, 3.8vw, 2.55rem); }
+        body.font-size-sm #quote-display { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+        body.font-size-md #quote-display { font-size: clamp(1.6rem, 3.2vw, 2.15rem); }
+        body.font-size-lg #quote-display { font-size: clamp(1.9rem, 3.8vw, 2.55rem); }
 
         .ecg-line {
             stroke: var(--ecg-color);
@@ -171,19 +171,6 @@
             background: rgba(239, 68, 68, 0.22);
             border-color: rgba(248, 113, 113, 0.8);
             color: #fecaca;
-        }
-
-        .btn-whatsapp {
-            background: rgba(34, 197, 94, 0.14);
-            border: 1px solid rgba(74, 222, 128, 0.35);
-            color: #bbf7d0;
-            transition: all 0.25s ease;
-        }
-        .btn-whatsapp:hover {
-            background: rgba(34, 197, 94, 0.26);
-            border-color: rgba(74, 222, 128, 0.7);
-            color: #ffffff;
-            transform: translateY(-1px);
         }
 
         .quote-text { transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -256,19 +243,19 @@
 
     <canvas id="bg-canvas"></canvas>
 
-    <!-- شاشة افتتاحية رومنسية -->
+    <!-- شاشة افتتاحية -->
     <div id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title" class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#030b12]/90 backdrop-blur-md transition-opacity duration-500">
         <div class="glass-card w-full max-w-lg rounded-[2rem] p-8 sm:p-10 text-center space-y-5 relative overflow-hidden">
             <div class="w-20 h-20 mx-auto rounded-full emblem-ring flex items-center justify-center">
                 <span class="text-3xl text-[var(--accent-color)]" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
             </div>
-            <p class="text-xs uppercase tracking-widest text-[var(--accent-color)] font-semibold">إهداء قلبٍ مفتون بجمالكِ</p>
+            <p class="text-xs uppercase tracking-widest text-[var(--accent-color)] font-semibold">إهداء تقدير وإلهام</p>
             <h2 id="welcome-title" class="font-amiri text-4xl sm:text-5xl font-bold name-glow">منى — نجمة الشمال</h2>
             <p class="font-amiri text-lg text-[var(--accent-secondary)] leading-relaxed no-clip-text">
                 «أخبريني يا منى، كيف استطعتِ أن تجمعي كل هذا الرقي والدفء في اسمٍ من ثلاثة أحرف؟»
             </p>
             <p class="text-sm text-white/80 leading-relaxed no-clip-text">
-                2004 • 200 رسالة تجمع بين الغزل الرقيق، والفخر بمهنة الطب والتمريض، وطموحكِ الذي يأسر القلب.
+                2004 • 200 رسالة تجمع بين التقدير، والفخر بمهنة الطب والتمريض، وطموحكِ الذي يضيء الطريق.
             </p>
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button type="button" id="enter-gift-btn" class="btn-primary-pro w-full sm:w-auto px-8 py-3.5 rounded-full font-cairo font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
@@ -298,10 +285,10 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" id="header-name-trigger" class="font-cairo font-bold text-lg text-white hover:text-[var(--accent-color)] transition cursor-pointer" title="اضغطي لفتح الرسالة السرية">مُنى</button>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/10 border border-[var(--accent-color)]/30 text-[var(--accent-color)] font-medium">
-                        فتنة الطب والإنسانية • 2004
+                        الطب والإنسانية • 2004
                     </span>
                 </div>
-                <p class="text-[11px] text-white/60 no-clip-text">200 رسالة غزل وتقدير وإلهام مهني</p>
+                <p class="text-[11px] text-white/60 no-clip-text">200 رسالة تقدير وإلهام مهني</p>
             </div>
         </div>
 
@@ -357,7 +344,7 @@
             <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="مؤشر الحالة">
                 <button type="button" data-mood="all" class="mood-btn btn-glass active-pill px-3 py-1.5 rounded-full text-xs cursor-pointer">الكل</button>
                 <button type="button" data-mood="tired" class="mood-btn btn-glass px-3 py-1.5 rounded-full text-xs cursor-pointer">تعبانة من الدوام</button>
-                <button type="button" data-mood="missing" class="mood-btn btn-glass px-3 py-1.5 rounded-full text-xs cursor-pointer">مشتاقة</button>
+                <button type="button" data-mood="missing" class="mood-btn btn-glass px-3 py-1.5 rounded-full text-xs cursor-pointer">إلهام وتقدير</button>
                 <button type="button" data-mood="calm" class="mood-btn btn-glass px-3 py-1.5 rounded-full text-xs cursor-pointer">مروّقة</button>
             </div>
         </div>
@@ -409,7 +396,7 @@
                 <h1 class="font-amiri text-5xl sm:text-6xl font-bold name-glow tracking-wide leading-tight">
                     منـى
                 </h1>
-                <p class="text-xs sm:text-sm text-white/65 mt-1 no-clip-text">ملاك الرحمة • جمالٌ يطمئن القلب قبل العين</p>
+                <p class="text-xs sm:text-sm text-white/65 mt-1 no-clip-text">ملاك الرحمة • حضورٌ يطمئن القلب</p>
 
                 <svg class="w-48 sm:w-60 h-8 mt-2 opacity-85" viewBox="0 0 260 40" fill="none">
                     <path class="ecg-line" d="M0 20 H75 L86 20 L94 6 L104 34 L114 10 L122 26 L130 20 H260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -465,11 +452,6 @@
                     <span class="hidden sm:inline">مشاركة</span>
                 </button>
 
-                <a id="whatsapp-quote-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-3.5 py-2.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer" title="مراسلة واتساب على +963996372761">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>راسليني</span>
-                </a>
-
                 <button type="button" id="auto-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer">
                     <i id="auto-icon" class="fa-solid fa-play"></i>
                     <span id="auto-label">تلقائي</span>
@@ -497,7 +479,7 @@
         </section>
 
         <footer class="mt-2 mb-5 text-center text-xs sm:text-sm text-white/60 no-clip-text px-2">
-            منصة تقدير وغزل مخصصة لنجمة الشمال <span class="text-[var(--accent-color)] font-semibold">منى</span> • 2004
+            منصة تقدير وإلهام مخصصة لنجمة الشمال <span class="text-[var(--accent-color)] font-semibold">منى</span> • 2004
         </footer>
     </main>
 
@@ -512,18 +494,14 @@
             </div>
             <h2 id="secret-title" class="font-amiri text-3xl font-bold name-glow">رسالة سرّية لكِ يا منى</h2>
             <p class="font-amiri text-xl leading-relaxed text-white/95 no-clip-text">
-                مهما طال التعب ومهما باعدت الأيام، يظل حضوركِ في بالي أهدأ مكان وأجمل ذكرى. لا تحتاجين أن تثبتي شيئاً لأحد؛ جمالكِ وصدقكِ يكفيان.
+                مهما طال التعب ومهما باعدت الأيام، يظل حضوركِ في بالي أهدأ مكان وأجمل ذكرى. لا تحتاجين أن تثبتي شيئاً لأحد؛ حضوركِ وصدقكِ يكفيان.
             </p>
-            <p class="text-sm font-cairo font-semibold text-[var(--accent-color)]">— من محبك</p>
+            <p class="text-sm font-cairo font-semibold text-[var(--accent-color)]">— منى • نجمة الشمال</p>
             <div class="flex flex-wrap items-center justify-center gap-2">
                 <button type="button" id="copy-secret-btn" class="btn-glass px-5 py-2.5 rounded-full text-xs sm:text-sm text-white/90 inline-flex items-center gap-2 cursor-pointer">
                     <i class="fa-regular fa-copy"></i>
                     <span>نسخ الرسالة</span>
                 </button>
-                <a id="whatsapp-secret-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-5 py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>راسليني</span>
-                </a>
             </div>
         </div>
     </div>
@@ -563,7 +541,7 @@
 
             <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/5 border border-[var(--accent-color)]/30 text-xs text-[var(--accent-color)]">
                 <i class="fa-solid fa-certificate"></i>
-                <span>بطاقة تقدير وغزل وإلهام مهني</span>
+                <span>بطاقة تقدير وإلهام مهني</span>
             </div>
 
             <div class="w-16 h-16 rounded-full emblem-ring flex items-center justify-center mx-auto">
@@ -580,7 +558,7 @@
 
             <div class="no-print text-right">
                 <label for="gift-note-input" class="block text-xs text-white/70 mb-1.5">ملاحظة إهداء قصيرة (اختيارية)</label>
-                <input id="gift-note-input" type="text" maxlength="140" placeholder="اكتبي سطراً إضافياً قبل الطباعة أو الإرسال..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[var(--accent-color)]">
+                <input id="gift-note-input" type="text" maxlength="140" placeholder="اكتبي سطراً إضافياً قبل الطباعة أو المشاركة..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[var(--accent-color)]">
             </div>
 
             <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -592,10 +570,6 @@
                     <i class="fa-regular fa-copy"></i>
                     <span>نسخ نص الإهداء</span>
                 </button>
-                <a id="whatsapp-gift-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-5 py-2.5 rounded-full text-sm flex items-center gap-2 cursor-pointer">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>راسليني</span>
-                </a>
                 <button type="button" id="share-gift-btn" class="btn-glass px-5 py-2.5 rounded-full text-sm text-white/90 flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-share-nodes"></i>
                     <span>مشاركة</span>
@@ -606,99 +580,99 @@
 
     <script>
         /* =========================================================
-           1. مصفوفة الـ 200 عبارة (مختلطة بعبارات غزل ورومانسية)
+           1. مصفوفة الـ 200 عبارة
            ========================================================= */
         const medicalQuotes = [
-            "يا منى، معطفكِ الأبيض ليس مجرد زيٍّ للعمل، بل هو تاجُ رحمةٍ يليق بجمالٍ يأسر العين.",
-            "في عينيكِ يا منى سحرٌ يداوي قبل الدواء، وهدوءٌ يجعل للمرضى أملاً لا يغيب.",
+            "يا منى، معطفكِ الأبيض ليس مجرد زيٍّ للعمل، بل هو تاجُ رحمةٍ يليق بحضورٍ يبعث الطمأنينة.",
+            "في عينيكِ يا منى هدوءٌ يجعل للمرضى أملاً لا يغيب، ووقاراً يسبق الكلمات.",
             "كم أنتِ عظيمة يا منى حين تخففين ألم مريضٍ بكلمةٍ مطمئنة وملامحٍ تشعّ نوراً.",
             "لقب «ملاك الرحمة» لم يُطلق عبثاً، بل لأنكِ تجمعين بين رقة الروح وهيبة الحضور.",
-            "يداكِ يا منى وُضعتا لتداويا الجراح وتبعثا الأمل، وفي رقتهما فتنةٌ لا تُقاوَم.",
-            "كل نبضةٍ تحمينها وكل نفسٍ تريحينه هما وسام شرفٍ يزداد بريقاً بجمال قلبكِ.",
-            "حين تشعرين بالتعب في مناوبتكِ يا منى، تذكري أنكِ أجمل ما رأت العيون في هذا الميدان.",
+            "يداكِ يا منى وُضعتا لتداويا الجراح وتبعثا الأمل، وفي إتقانهما أمانٌ لا يُقدّر.",
+            "كل نبضةٍ تحمينها وكل نفسٍ تريحينه هما وسام شرفٍ يزداد بريقاً بصدق قلبكِ.",
+            "حين تشعرين بالتعب في مناوبتكِ يا منى، تذكري أنكِ أثرٌ نبيلٌ لا يُنسى في هذا الميدان.",
             "الطب والتمريض مهنتان تزدادان وقاراً بكفاءة أمثالكِ وبذلك الوجه الذي يفتح أبواب الطمأنينة.",
-            "صبركِ في أوقات الضغط يثبت أنكِ تمتلكين قوةً مهنيةً وجمالاً لا يبهت.",
+            "صبركِ في أوقات الضغط يثبت أنكِ تمتلكين قوةً مهنيةً وثباتاً لا يبهت.",
             "أنتِ يا منى رمز الأمل الذي ينتظره المريض ليطمئن أن هناك من يرعاه بأمانةٍ ولطف.",
             "دعوات المرضى لكِ في ظهر الغيب هي أعظم مكافأة، وابتسامتكِ هي أجمل هدية.",
-            "امضي بكل فخر يا منى، فأنتِ تؤدين رسالةً سامية وتخطين بحضوركِ أرقى معاني الجاذبية.",
-            "العلم في عقلكِ والرحمة في قلبكِ يا منى، مزيجٌ نادرٌ يليق بفتنة اسمكِ.",
+            "امضي بكل فخر يا منى، فأنتِ تؤدين رسالةً سامية وتخطين بحضوركِ أرقى معاني المسؤولية.",
+            "العلم في عقلكِ والرحمة في قلبكِ يا منى، مزيجٌ نادرٌ يليق بسمعة اسمكِ.",
             "لا شيء يضاهي روعة أن تري مريضاً يستعيد عافيته ويشهد لجمال رعايتكِ.",
             "سماعتكِ الطبية ترصد نبض الحياة، وملامحكِ الهادئة تخفف ثقل الألم.",
-            "كل ساعةِ سهرٍ في المذاكرة أو المناوبة هي لبنةٌ متينة في صرح نجاحكِ وجمالكِ.",
-            "أنتِ يا منى دليلٌ حي على أن الكفاءة العلمية حين تقترن برقة الأنثى تصنع المعجزات.",
+            "كل ساعةِ سهرٍ في المذاكرة أو المناوبة هي لبنةٌ متينة في صرح نجاحكِ.",
+            "أنتِ يا منى دليلٌ حي على أن الكفاءة العلمية حين تقترن برقة الإنسانية تصنع فارقاً.",
             "حين تدخلين أي قسمٍ طبي يا منى، يسبقكِ حضوركِ الهادئ وثقتكِ العالية بالعمل.",
-            "لا تقللي أبداً من قيمة جهودكِ اليومية، فأنتِ تصنعين أثراً حقيقياً يأسر القلوب.",
-            "شجاعتكِ في مواجهة الحالات الصعبة تجعلكِ قدوةً مهنية وفتنةً في الثبات.",
+            "لا تقللي أبداً من قيمة جهودكِ اليومية، فأنتِ تصنعين أثراً حقيقياً في حياة الناس.",
+            "شجاعتكِ في مواجهة الحالات الصعبة تجعلكِ قدوةً مهنيةً وثابتة.",
             "أنتِ البلسم الذي يهدّئ قلق المرضى، وفي صوتكِ نبرةٌ تطمئن كل من يسمعها.",
-            "الكلمة الطيبة التي تقولينها للمريض لا تقل أثراً عن الدواء، وجمالُ إلقائكِ يضاعفها.",
+            "الكلمة الطيبة التي تقولينها للمريض لا تقل أثراً عن الدواء، وصدقُ إلقائكِ يضاعفها.",
             "تعبكِ اليوم في خدمة الإنسانية هو الإرث المشرّف الذي يليق بنقاء عينيكِ.",
-            "في الممرات البيضاء يا منى، أنتِ عنوانُ الإتقان والانضباط والجمال الهادئ.",
+            "في الممرات البيضاء يا منى، أنتِ عنوانُ الإتقان والانضباط والهدوء.",
             "كل معلومة طبية تتقنينها اليوم هي أداةٌ ثمينة تحمين بها الأرواح غداً.",
             "رحمتكِ بالمرضى تعكس أصالة معدنكِ، وفي عطفكِ سحرٌ لا يشبهه أحد.",
             "في أصعب المناوبات يا منى، ثقي بقدراتكِ لأنكِ أُعددتِ لتكوني على قدر المسؤولية.",
-            "الفخر بكِ يتجدد كل يوم، والغزل فيكِ يبدأ من رقةٍ لا تتصنعها إلا أنتِ.",
+            "الفخر بكِ يتجدد كل يوم، والتقدير لكِ يبدأ من رقةٍ لا تتصنعها إلا أنتِ.",
             "حتى التحديات الصغيرة في طريق التعلم تصقل خبرتكِ وتزيدكِ بريقاً.",
             "تذكري دائماً أن الله لا يضيع أجر من أحسن عملاً، وأنتِ تحسنين بكل إخلاص.",
             "وجودكِ في القطاع الصحي يا منى إضافةٌ حقيقية، وحضوركِ يبهج المكان.",
-            "أنتِ لستِ مجرد ممارسة صحية، بل أنتِ حارسةٌ أمينة لقيمة الإنسان وجماله.",
+            "أنتِ لستِ مجرد ممارسة صحية، بل أنتِ حارسةٌ أمينة لقيمة الإنسان.",
             "كل استراحة قصيرة بين المناوبات تحكي قصة إصرارٍ وعزيمةٍ تستحق التقدير.",
-            "لا تدعي الإرهاق يسرق منكِ شعور الفخر، ولا من وجهكِ تلك الإشراقة الآسرة.",
+            "لا تدعي الإرهاق يسرق منكِ شعور الفخر، ولا من وجهكِ تلك الإشراقة الهادئة.",
             "أي مؤسسة صحية تعملين فيها يا منى تكتسب قيمةً مضاعفة بمهاراتكِ ورقتكِ.",
-            "إخلاصكِ في عملكِ يجعل خطواتكِ محاطةً بالبركة، وجمالكِ يجعلها لا تُنسى.",
-            "حين تشتد الظروف، تبقين أنتِ ثابتةً ومتمكنةً من قراراتكِ بهدوءٍ يفتن.",
+            "إخلاصكِ في عملكِ يجعل خطواتكِ محاطةً بالبركة، وإتقانكِ يجعلها لا تُنسى.",
+            "حين تشتد الظروف، تبقين أنتِ ثابتةً ومتمكنةً من قراراتكِ بهدوءٍ لافت.",
             "كل جرحٍ تداوينه وكل ألمٍ تخففينه يشهد بأنكِ في المكان الصحيح تماماً.",
-            "أنتِ يا منى مصدر فخرٍ لعائلتكِ ولمجتمعكِ، وقصيدةُ غزلٍ لا تكتمل إلا بكِ.",
+            "أنتِ يا منى مصدر فخرٍ لعائلتكِ ولمجتمعكِ، وحكايةُ اجتهادٍ لا تكتمل إلا بكِ.",
             "تعاطفكِ الواعي مع المتعبين يميزكِ ويجعل أثركِ المهني باقياً في الذاكرة.",
             "ابتسامة الشفاء على وجوه المرضى هي الشهادة الأصدق على عظمة ما تقومين به.",
-            "احرصي على صحتكِ وراحتكِ يا منى، فجمالكِ يستحق أن يُصان كما تصونين الأرواح.",
+            "احرصي على صحتكِ وراحتكِ يا منى، فطاقتكِ تستحق أن تُصان كما تصونين الأرواح.",
             "كل ليلة سهرٍ في سبيل العلم والعمل هي استثمارٌ حقيقي في مستقبلكِ المشرق.",
             "أنتِ تؤدين دوراً محورياً في معركةٍ نبيلة من أجل صحة الإنسان وسلامته.",
             "هدوؤكِ المهني يزيل رهبة المستشفيات ويمنح المريض شعوراً فورياً بالأمان.",
             "علمكِ وذكاءكِ العملي يؤهلانكِ لتكوني من الأسماء اللامعة في مجالكِ الصحي.",
             "قد تكونين الشخص الذي يمنح مريضاً أملاً جديداً في أصعب أيامه، فكوني فخورة.",
-            "تفانيكِ المستمر يثبت يوماً بعد يوم أنكِ تستحقين كل التقدير والغزل النبيل.",
+            "تفانيكِ المستمر يثبت يوماً بعد يوم أنكِ تستحقين كل التقدير والاحترام.",
             "لا تتراجعي أمام أي صعوبة دراسية أو مهنية، فأنتِ أكبر من كل تحدٍّ.",
             "كل نبضةٍ تراقبينها عبر الأجهزة تذكّركِ بعظمة الأمانة التي تحملينها.",
-            "تزرعين الطمأنينة في كل غرفةٍ تدخلينها بخطواتكِ الواثقة وجمالكِ الوقور.",
+            "تزرعين الطمأنينة في كل غرفةٍ تدخلينها بخطواتكِ الواثقة ووقاركِ.",
             "الله يرى إخلاصكِ وتعبكِ في كل لحظة، وسيجزيكِ توفيقاً يفوق توقعاتكِ.",
             "شغفكِ الحقيقي بالطب والتمريض يتضح في دقة عملكِ وحرصكِ على التفاصيل.",
             "أنتِ تمثلين القوة الناعمة التي تعيد توازن الحياة حين يختبرها المرض.",
             "لا يوجد شرفٌ مهني أعظم من أن يخفف الإنسان معاناة إنسانٍ آخر بجهده.",
-            "عطاؤكِ المتوازن يبرهن أنكِ تمتلكين فكراً ناضجاً وقلباً يفيض جمالاً.",
+            "عطاؤكِ المتوازن يبرهن أنكِ تمتلكين فكراً ناضجاً وقلباً يفيض إنسانية.",
             "كل دقيقة تبذلينها في خدمة الناس هي رصيدٌ متجدد من الخير والتوفيق.",
             "في كل امتحانٍ طبي يا منى، تذكري كم عقبةٍ تجاوزتِها بنجاحٍ واقتدار.",
             "أسلوبكِ المحترم مع المرضى وأهاليهم يترك أثراً طيباً يدوم سنوات.",
-            "أنتِ نموذجٌ مشرفٌ للكفاءة الشبابية التي تجمع بين العلم والفتنة الهادئة.",
+            "أنتِ نموذجٌ مشرفٌ للكفاءة الشبابية التي تجمع بين العلم والاتزان.",
             "عندما ينتهي يوم عملكِ الطويل، كوني فخورةً جداً بكل ما أنجزتِه فيه.",
             "الرحمة المهنية التي تمارسينها هي أرقى صور التحضر والإنسانية.",
-            "ثقتي بقدرتكِ على الوصول إلى أعلى المراتب الطبية والصحية ثقةٌ مطلقة.",
+            "الثقة بقدرتكِ على الوصول إلى أعلى المراتب الطبية والصحية ثقةٌ مطلقة.",
             "كل خطوةٍ تخطينها في ميدان الصحة تُكتب في سجل إنجازاتكِ المشرفة.",
             "تداوين الأجساد بعلمكِ الدقيق، وتطيبين الخواطر بلطفكِ المهني المتزن.",
             "الأيام الصعبة في التدريب أو العمل هي التي تصنع منكِ خبيرةً يُعتمد عليها.",
-            "تماسككِ وقت الأزمات يدل على نضجٍ قيادي وجمالٍ يزداد ثباتاً."
+            "تماسككِ وقت الأزمات يدل على نضجٍ قيادي وثباتٍ لا يتزعزع."
         ];
 
         const dreamsQuotes = [
-            "مواليد 2004 يا منى.. جيل الطموح الواعي، وأنتِ من أرقى نماذجه وأجملها.",
-            "في عمركِ هذا تحملين فكراً ناضجاً وطموحاً يتجاوز كل التوقعات، وحضوراً يأسر.",
+            "مواليد 2004 يا منى.. جيل الطموح الواعي، وأنتِ من أرقى نماذجه وأكثرها تميزاً.",
+            "في عمركِ هذا تحملين فكراً ناضجاً وطموحاً يتجاوز كل التوقعات.",
             "عام 2004 أهدى العالم جيلاً مبدعاً، وأنتِ تصنعين لنفسكِ بصمةً لا تُنسى.",
             "مستقبلكِ المضيء يبدأ من خطواتكِ اليوم، وأنتِ أهلٌ لتحقيق كل أهدافكِ.",
             "شبابكِ المشرق وإرادتكِ الصلبة يجعلانكِ قادرةً على تحويل الأحلام إلى واقع.",
             "لا تستعجلي النتائج؛ أنتِ في مرحلة التأسيس الذهبي وبناء القاعدة المتينة.",
             "التميز يولد من الإصرار، وأنتِ يا منى تبرهنين على ذلك في كل مرحلة.",
-            "أمامكِ سنواتٌ حافلةٌ بالإنجازات والفرص التي تنتظر عقلكِ وجمال روحكِ.",
+            "أمامكِ سنواتٌ حافلةٌ بالإنجازات والفرص التي تنتظر عقلكِ وطموحكِ.",
             "احلمي بجرأةٍ وخططي بذكاء، فأنتِ تملكين كل أدوات النجاح والريادة.",
-            "منذ عام 2004 بدأت قصتكِ، واليوم تكتبين فصولها بالعلم والطموح والفتنة.",
+            "منذ عام 2004 بدأت قصتكِ، واليوم تكتبين فصولها بالعلم والطموح.",
             "كوني فخورةً جداً بما حققتِه حتى الآن في عمرٍ يرى البعض أنه لا يزال البداية.",
             "حيويتكِ وتفاؤلكِ يضفيان طاقةً متجددةً على كل مشروعٍ أو هدفٍ تبدئينه.",
-            "لا تقارني مساركِ بمسار غيركِ؛ لكل قمةٍ طريقها ولكل جمالٍ توقيته.",
+            "لا تقارني مساركِ بمسار غيركِ؛ لكل قمةٍ طريقها ولكل نجاحٍ توقيته.",
             "أنتِ صاحبة القرار في رسم مستقبلكِ، وتملكين الحكمة لاختيار الأفضل دائماً.",
             "عام ميلادكِ كان بداية لرحلةٍ جميلة، وما القادم إلا امتدادٌ لتألقكِ.",
             "كل هدفٍ تسعين إليه اليوم بجد، سيتحول غداً إلى إنجازٍ تفخرين بسرده.",
             "تستحقين مستقبلاً يليق بجهودكِ وبذلك الرقي الذي يميزكِ عن الجميع.",
             "لا تخافي من المستقبل، بل استقبليه بالاستعداد الجيد والثقة التامة بالنفس.",
             "ابتكاركِ وتفكيركِ المنظم هما جواز سفركِ نحو التميز في جيلكِ.",
-            "مع كل عامٍ يمر يا منى، تزدادين خبرةً واتزاناً وجمالاً لا يُوصف.",
+            "مع كل عامٍ يمر يا منى، تزدادين خبرةً واتزاناً ونضجاً.",
             "أحلامكِ الكبيرة ليست بعيدة المنال؛ إنها فقط تنتظر استمراركِ وعدم توقفكِ.",
             "ابنة 2004 الطموحة: الأبواب المغلقة لا تصمد طويلاً أمام الإصرار الحقيقي.",
             "استثمري سنوات شبابكِ فيما يبني شخصيتكِ ويصقل مهاراتكِ ويسعد روحكِ.",
@@ -711,7 +685,7 @@
             "أنتِ تبنين الآن الأساس المتين لمسيرةٍ مهنيةٍ وشخصيةٍ تدعو للفخر.",
             "تمنياتي لكِ بأعوامٍ بيضاء مفعمةٍ بالنجاحات والفرص الذهبية.",
             "تصنعين لنفسكِ مكانةً محترمةً بعلمكِ وأخلاقكِ واجتهادكِ المتواصل.",
-            "كل عامٍ وأنتِ أقرب لأهدافكِ، وأكثر ثقةً بنفسكِ وجمال حضوركِ.",
+            "كل عامٍ وأنتِ أقرب لأهدافكِ، وأكثر ثقةً بنفسكِ ووضوحاً لرؤيتكِ.",
             "شغفكِ بالتعلم المستمر هو المحرك الحقيقي الذي يبقيكِ دائماً في المقدمة.",
             "ملامح النجاح تظهر بوضوح في وضوح رؤيتكِ وحسن إدارتكِ لوقتكِ.",
             "ضعي طموحكِ وراحتكِ النفسية وتوازنكِ في مقدمة أولوياتكِ دائماً.",
@@ -749,12 +723,12 @@
         ];
 
         const positiveQuotes = [
-            "أنتِ كافيةٌ ورائعةٌ تماماً كما أنتِ اليوم يا منى، فجمالكِ لا يحتاج برهاناً.",
-            "خذي نفساً عميقاً اليوم؛ أنتِ تبذلين ما بوسعكِ، وفي رقتكِ سحرٌ يطمئن.",
+            "أنتِ كافيةٌ ورائعةٌ تماماً كما أنتِ اليوم يا منى، فحضوركِ لا يحتاج برهاناً.",
+            "خذي نفساً عميقاً اليوم؛ أنتِ تبذلين ما بوسعكِ، وفي رقتكِ أمانٌ يطمئن.",
             "الراحة ليست ترفاً ولا كسلاً، بل هي حقٌّ أساسي لتستعيدي طاقتكِ وبريقكِ.",
             "وجودكِ اللطيف يترك أثراً طيباً ومريحاً في كل مكانٍ تمرين به.",
             "توقفي عن القسوة على نفسكِ؛ أنتِ تنجزين الكثير مما لا يراه الآخرون.",
-            "كل يومٍ جديد هو فرصةٌ أخرى لتكوني أكثر سلاماً وهدوءاً وجمالاً.",
+            "كل يومٍ جديد هو فرصةٌ أخرى لتكوني أكثر سلاماً وهدوءاً واتزاناً.",
             "امتنانكِ للتفاصيل الصغيرة اليوم يصنع سعادةً كبيرة تدوم طويلاً.",
             "تستحقين أن تستمتعي بلحظاتكِ الهادئة دون أي شعورٍ بالذنب أو التقصير.",
             "أثركِ الطيب في حياة الناس يشبه البصمة النقية التي لا يمحوها الوقت.",
@@ -779,7 +753,7 @@
             "أنتِ تستحقين كل التوفيق والسكينة والفرح الذي تسعين إليه.",
             "لا تقيسي قيمتكِ بيومٍ واحد مرهق؛ قيمتكِ أكبر وأعمق بكثير.",
             "كل موقفٍ صعب تجاوزتِه أعطاكِ حكمةً لن تجديها في الكتب.",
-            "تمنياتي لكِ بيومٍ خفيفٍ ولطيفٍ يشبه نقاء نواياكِ وجمال روحكِ.",
+            "تمنياتي لكِ بيومٍ خفيفٍ ولطيفٍ يشبه نقاء نواياكِ.",
             "دعي القلق جانباً، فقد أثبتِّ لنفسكِ مراراً أنكِ قادرةٌ على تدبر الأمور.",
             "الفرح الحقيقي يبدأ من رضاكِ الداخلي وتصالحكِ مع نفسكِ.",
             "أنتِ لستِ مضطرةً لإرضاء الجميع؛ يكفي أن تسعي بإخلاصٍ وضميرٍ مرتاح.",
@@ -806,7 +780,7 @@
             "الامتنان لما هو متاحٌ اليوم يفتح لكِ أبواباً لأمورٍ أجمل غداً.",
             "أنتِ تبنين لنفسكِ سمعةً طيبة وأثراً إنسانياً يُفتخر به.",
             "لا تتركي الأخطاء الصغيرة تسيطر على تفكيركِ؛ تعلّمي منها وامضي قدماً.",
-            "روحكِ المتوازنة قادرةٌ على إيجاد الجمال والفرص حتى في الأيام العادية.",
+            "روحكِ المتوازنة قادرةٌ على إيجاد الفرص حتى في الأيام العادية.",
             "كوني فخورةً بنموّكِ الشخصي؛ أنتِ اليوم أكثر وعياً وحكمةً من الأمس.",
             "تستحقين أن يُحتفى بجهودكِ وأن يُقدّر تعبكِ بكل احترام.",
             "كل خطوةٍ تمشينها بنيةِ الخير والتطوير هي خطوةٌ موفقة بإذن الله.",
@@ -814,13 +788,13 @@
             "لا شيء يعوّض صحة النفس والبدن، فاجعليهما في أعلى قائمة أولوياتكِ.",
             "أنتِ تستحقين كل التقدير على ثباتكِ رغم تقلبات الأيام.",
             "احرصي على إحاطة نفسكِ بالكلمات الإيجابية والبيئة المحفزة.",
-            "كل الشكر والغزل النبيل لكل جهدٍ بذلتِه وكل جمالٍ أضفته إلى الدنيا يا منى."
+            "كل الشكر والتقدير لكل جهدٍ بذلتِه وكل أثرٍ طيبٍ أضفته إلى الدنيا يا منى."
         ];
 
         const moodTags = {
             tired: ['تعب', 'مناوب', 'ارتياح', 'راحة', 'سهر', 'داوم', 'إرهاق', 'استراح', 'ألم', 'هدوء', 'مرتاح', 'تخفف'],
-            missing: ['جمال', 'عين', 'غزل', 'فتن', 'رقي', 'ابتسام', 'حضور', 'سحر', 'قلوب', 'نبض', 'شوق', 'بريق'],
-            calm: ['سلام', 'سكين', 'امتنان', 'أمل', 'طمو', 'نجاح', 'توفيق', 'فخر', 'برك', 'إشراق', 'اطمئنان', 'طمان']
+            missing: ['إتقان', 'وقار', 'حضور', 'أمانة', 'قدوة', 'تقدير', 'فخر', 'مسؤولية', 'تميز', 'بريق', 'شغف', 'ثبات'],
+            calm: ['سلام', 'سكين', 'امتنان', 'أمل', 'طمو', 'نجاح', 'توفيق', 'برك', 'إشراق', 'اطمئنان', 'طمان', 'راحة']
         };
 
         const allQuotes = [
@@ -828,8 +802,6 @@
             ...dreamsQuotes.map((text, idx) => ({ id: `drm-${idx}`, cat: 'dreams', catLabel: 'طموح 2004', icon: 'fa-award', text })),
             ...positiveQuotes.map((text, idx) => ({ id: `pos-${idx}`, cat: 'positive', catLabel: 'طاقة وامتنان', icon: 'fa-sun', text }))
         ];
-
-        const WHATSAPP_PHONE = '963996372761';
 
         /* =========================================================
            2. إدارة الحالة والتخزين
@@ -936,7 +908,6 @@
         const secretModal = document.getElementById('secret-modal');
         const closeSecretBtn = document.getElementById('close-secret-btn');
         const copySecretBtn = document.getElementById('copy-secret-btn');
-        const whatsappSecretBtn = document.getElementById('whatsapp-secret-btn');
 
         const nextBtn = document.getElementById('next-btn');
         const prevBtn = document.getElementById('prev-btn');
@@ -944,7 +915,6 @@
         const favBtn = document.getElementById('fav-btn');
         const copyBtn = document.getElementById('copy-btn');
         const shareQuoteBtn = document.getElementById('share-quote-btn');
-        const whatsappQuoteBtn = document.getElementById('whatsapp-quote-btn');
         const copyDailyBtn = document.getElementById('copy-daily-btn');
         const autoBtn = document.getElementById('auto-btn');
         const autoIcon = document.getElementById('auto-icon');
@@ -967,36 +937,11 @@
         const closeGiftBtn = document.getElementById('close-gift-btn');
         const printGiftBtn = document.getElementById('print-gift-btn');
         const copyGiftBtn = document.getElementById('copy-gift-btn');
-        const whatsappGiftBtn = document.getElementById('whatsapp-gift-btn');
         const shareGiftBtn = document.getElementById('share-gift-btn');
         const giftQuoteText = document.getElementById('gift-quote-text');
         const giftNoteInput = document.getElementById('gift-note-input');
         const giftNotePrint = document.getElementById('gift-note-print');
         const giftDate = document.getElementById('gift-date');
-
-        function buildWhatsAppUrl(message) {
-            return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-        }
-
-        function updateWhatsAppLinks() {
-            const current = filteredQuotes[currentIndex];
-            const quoteMsg = current
-                ? `راسليني\n${current.text}\n— منى | نجمة الشمال (2004)`
-                : 'راسليني';
-            whatsappQuoteBtn.href = buildWhatsAppUrl(quoteMsg);
-
-            const secretMsg = 'راسليني\nرسالة سرّية — منى (2004)';
-            whatsappSecretBtn.href = buildWhatsAppUrl(secretMsg);
-
-            const note = giftNoteInput.value.trim();
-            const giftMsg = [
-                'راسليني',
-                `بطاقة إهداء — منى (2004)`,
-                giftQuoteText.textContent || (current ? current.text : ''),
-                note ? `ملاحظة: ${note}` : ''
-            ].filter(Boolean).join('\n');
-            whatsappGiftBtn.href = buildWhatsAppUrl(giftMsg);
-        }
 
         function playGentleChime(freq = 587.33) {
             if (!soundEnabled) return;
@@ -1042,8 +987,14 @@
         }
 
         function applyBodyClasses() {
-            const themeClass = themes[currentThemeIdx].className;
-            document.body.className = `flex flex-col items-center justify-start px-3 sm:px-6 py-5 sm:py-8 relative ${currentFontClass} ${themeClass}`.trim();
+            themes.forEach(t => {
+                if (t.className) document.body.classList.remove(t.className);
+            });
+            const activeThemeClass = themes[currentThemeIdx].className;
+            if (activeThemeClass) document.body.classList.add(activeThemeClass);
+
+            document.body.classList.remove('font-size-sm', 'font-size-md', 'font-size-lg');
+            document.body.classList.add(currentFontClass);
             themeLabel.textContent = themes[currentThemeIdx].label;
         }
 
@@ -1119,7 +1070,6 @@
 
         function openSecretModal() {
             pauseAutoPlay(true);
-            updateWhatsAppLinks();
             secretModal.classList.remove('hidden');
             secretModal.classList.add('flex');
         }
@@ -1183,7 +1133,6 @@
                 quoteDisplay.classList.remove('quote-exit');
                 quoteDisplay.classList.add('quote-enter');
                 updateFavUI();
-                updateWhatsAppLinks();
                 return;
             }
 
@@ -1196,7 +1145,6 @@
                 catBadgeLabel.textContent = item.catLabel;
                 catBadgeIcon.className = `fa-solid ${item.icon}`;
                 updateFavUI();
-                updateWhatsAppLinks();
                 quoteDisplay.classList.remove('quote-exit');
                 quoteDisplay.classList.add('quote-enter');
                 quoteAnimTimer = null;
@@ -1420,7 +1368,7 @@
         });
 
         copySecretBtn.addEventListener('click', () => {
-            copyText('مهما طال التعب ومهما باعدت الأيام، يظل حضوركِ في بالي أهدأ مكان وأجمل ذكرى. لا تحتاجين أن تثبتي شيئاً لأحد؛ جمالكِ وصدقكِ يكفيان.\n— من محبك', 'تم نسخ الرسالة السرية');
+            copyText('مهما طال التعب ومهما باعدت الأيام، يظل حضوركِ في بالي أهدأ مكان وأجمل ذكرى. لا تحتاجين أن تثبتي شيئاً لأحد؛ حضوركِ وصدقكِ يكفيان.\n— منى • نجمة الشمال', 'تم نسخ الرسالة السرية');
         });
 
         function resetAutoProgress() {
@@ -1460,31 +1408,43 @@
         });
 
         function renderFavoritesModal() {
-            favsList.innerHTML = '';
+            favsList.textContent = '';
             if (favorites.length === 0) {
-                favsList.innerHTML = `
-                    <div class="text-center py-10 text-white/50">
-                        <i class="fa-regular fa-bookmark text-3xl mb-2 block opacity-50"></i>
-                        <p class="text-sm">لم تقومي بحفظ أي عبارة بعد.</p>
-                    </div>`;
+                const emptyBox = document.createElement('div');
+                emptyBox.className = 'text-center py-10 text-white/50';
+                const icon = document.createElement('i');
+                icon.className = 'fa-regular fa-bookmark text-3xl mb-2 block opacity-50';
+                const msg = document.createElement('p');
+                msg.className = 'text-sm';
+                msg.textContent = 'لم تقومي بحفظ أي عبارة بعد.';
+                emptyBox.append(icon, msg);
+                favsList.appendChild(emptyBox);
                 return;
             }
+
             favorites.forEach(id => {
                 const item = allQuotes.find(q => q.id === id);
                 if (!item) return;
+
                 const card = document.createElement('div');
                 card.className = 'p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-2';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between text-[11px] text-[var(--accent-color)]">
-                        <span><i class="fa-solid ${item.icon} ml-1"></i>${item.catLabel}</span>
-                        <div class="flex items-center gap-3">
-                            <button type="button" data-open="${item.id}" class="text-[var(--accent-color)] hover:underline transition cursor-pointer">فتح في البطاقة</button>
-                            <button type="button" data-remove="${item.id}" class="text-white/50 hover:text-red-300 transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
-                        </div>
-                    </div>
-                    <p class="font-amiri text-lg text-white/95 leading-relaxed no-clip-text">${item.text}</p>
-                `;
-                card.querySelector('[data-open]').addEventListener('click', () => {
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center justify-between text-[11px] text-[var(--accent-color)]';
+
+                const labelSpan = document.createElement('span');
+                const labelIcon = document.createElement('i');
+                labelIcon.className = `fa-solid ${item.icon} ml-1`;
+                labelSpan.append(labelIcon, document.createTextNode(item.catLabel));
+
+                const actionsBox = document.createElement('div');
+                actionsBox.className = 'flex items-center gap-3';
+
+                const openBtn = document.createElement('button');
+                openBtn.type = 'button';
+                openBtn.className = 'text-[var(--accent-color)] hover:underline transition cursor-pointer';
+                openBtn.textContent = 'فتح في البطاقة';
+                openBtn.addEventListener('click', () => {
                     currentCategory = 'all';
                     currentMood = 'all';
                     writeStorage('mona_pro_cat', 'all');
@@ -1499,12 +1459,29 @@
                     favsModal.classList.remove('flex');
                     showToast('تم فتح العبارة في البطاقة');
                 });
-                card.querySelector('[data-remove]').addEventListener('click', () => {
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'text-white/50 hover:text-red-300 transition cursor-pointer';
+                removeBtn.setAttribute('aria-label', 'حذف من المفضلة');
+                const trashIcon = document.createElement('i');
+                trashIcon.className = 'fa-solid fa-trash-can';
+                removeBtn.appendChild(trashIcon);
+                removeBtn.addEventListener('click', () => {
                     favorites = favorites.filter(f => f !== item.id);
                     writeStorage('mona_pro_favorites', JSON.stringify(favorites));
                     updateFavUI();
                     renderFavoritesModal();
                 });
+
+                actionsBox.append(openBtn, removeBtn);
+                topRow.append(labelSpan, actionsBox);
+
+                const quoteP = document.createElement('p');
+                quoteP.className = 'font-amiri text-lg text-white/95 leading-relaxed no-clip-text';
+                quoteP.textContent = item.text;
+
+                card.append(topRow, quoteP);
                 favsList.appendChild(card);
             });
         }
@@ -1579,7 +1556,6 @@
             const note = giftNoteInput.value.trim();
             giftNotePrint.textContent = note;
             giftNotePrint.classList.toggle('hidden', !note);
-            updateWhatsAppLinks();
         }
         giftNoteInput.addEventListener('input', syncGiftNotePreview);
 
@@ -1609,7 +1585,7 @@
         copyGiftBtn.addEventListener('click', () => {
             const note = giftNoteInput.value.trim();
             const text = [
-                `بطاقة تقدير وغزل وإلهام — منى (نجمة الشمال • 2004)`,
+                'بطاقة تقدير وإلهام — منى (نجمة الشمال • 2004)',
                 giftDate.textContent,
                 '',
                 giftQuoteText.textContent,
