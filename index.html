@@ -203,6 +203,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .ecg-line, .quote-text, .spark-item { animation: none !important; transition: none !important; }
+            .ecg-line { stroke-dashoffset: 0; }
         }
 
         @media print {
@@ -270,7 +271,7 @@
     </div>
 
     <!-- إشعار Toast -->
-    <div id="toast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 whitespace-nowrap">
+    <div id="toast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 w-max max-w-[92vw] text-center">
         <i class="fa-solid fa-circle-check text-[var(--accent-color)]"></i>
         <span id="toast-msg">تم نسخ العبارة بنجاح</span>
     </div>
@@ -283,7 +284,7 @@
             </div>
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="header-name-trigger" class="font-cairo font-bold text-lg text-white hover:text-[var(--accent-color)] transition cursor-pointer" title="اضغطي لفتح الرسالة السرية">مُنى</button>
+                    <button type="button" id="header-name-trigger" class="font-cairo font-bold text-lg text-white hover:text-[var(--accent-color)] transition cursor-pointer" title="الرسالة السرية">مُنى</button>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/10 border border-[var(--accent-color)]/30 text-[var(--accent-color)] font-medium">
                         الطب والإنسانية • 2004
                     </span>
@@ -390,7 +391,7 @@
                 </div>
 
                 <div class="w-16 h-16 rounded-full emblem-ring flex items-center justify-center mb-2">
-                    <i class="fa-solid fa-sparkles text-2xl text-[var(--accent-color)]"></i>
+                    <i class="fa-solid fa-wand-magic-sparkles text-2xl text-[var(--accent-color)]"></i>
                 </div>
 
                 <h1 class="font-amiri text-5xl sm:text-6xl font-bold name-glow tracking-wide leading-tight">
@@ -422,7 +423,7 @@
             <div class="relative z-10 flex justify-center mb-6">
                 <button type="button" id="next-btn" class="btn-primary-pro w-full sm:w-auto px-10 sm:px-14 py-4 rounded-full text-base sm:text-lg font-cairo font-semibold text-white flex items-center justify-center gap-3 cursor-pointer">
                     <span>عبارة جديدة</span>
-                    <i class="fa-solid fa-sparkles text-[var(--accent-color)]"></i>
+                    <i class="fa-solid fa-wand-magic-sparkles text-[var(--accent-color)]"></i>
                 </button>
             </div>
 
@@ -496,7 +497,7 @@
             <p class="font-amiri text-xl leading-relaxed text-white/95 no-clip-text">
                 مهما طال التعب ومهما باعدت الأيام، يظل حضوركِ في بالي أهدأ مكان وأجمل ذكرى. لا تحتاجين أن تثبتي شيئاً لأحد؛ حضوركِ وصدقكِ يكفيان.
             </p>
-            <p class="text-sm font-cairo font-semibold text-[var(--accent-color)]">— منى • نجمة الشمال</p>
+            <p class="text-sm font-cairo font-semibold text-[var(--accent-color)]">— محب</p>
             <div class="flex flex-wrap items-center justify-center gap-2">
                 <button type="button" id="copy-secret-btn" class="btn-glass px-5 py-2.5 rounded-full text-xs sm:text-sm text-white/90 inline-flex items-center gap-2 cursor-pointer">
                     <i class="fa-regular fa-copy"></i>
@@ -554,6 +555,7 @@
             <div class="py-5 px-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
                 <p id="gift-quote-text" class="font-amiri text-2xl sm:text-3xl leading-relaxed text-white/95 no-clip-text"></p>
                 <p id="gift-note-print" class="hidden font-amiri text-lg text-[var(--accent-secondary)]"></p>
+                <p class="font-amiri text-lg text-[var(--accent-color)]">— محب</p>
             </div>
 
             <div class="no-print text-right">
@@ -794,7 +796,7 @@
         const moodTags = {
             tired: ['تعب', 'مناوب', 'ارتياح', 'راحة', 'سهر', 'داوم', 'إرهاق', 'استراح', 'ألم', 'هدوء', 'مرتاح', 'تخفف'],
             missing: ['إتقان', 'وقار', 'حضور', 'أمانة', 'قدوة', 'تقدير', 'فخر', 'مسؤولية', 'تميز', 'بريق', 'شغف', 'ثبات'],
-            calm: ['سلام', 'سكين', 'امتنان', 'أمل', 'طمو', 'نجاح', 'توفيق', 'برك', 'إشراق', 'اطمئنان', 'طمان', 'راحة']
+            calm: ['سلام', 'سكين', 'امتنان', 'أمل', 'طمو', 'نجاح', 'توفيق', 'برك', 'إشراق', 'اطمئنان', 'طمأن', 'طمئن', 'راحة']
         };
 
         const allQuotes = [
@@ -1319,33 +1321,28 @@
 
         copyBtn.addEventListener('click', () => {
             const current = filteredQuotes[currentIndex];
-            copyText(`${current.text}\n— منى | نجمة الشمال (2004)`, 'تم نسخ العبارة بنجاح');
+            copyText(`${current.text}\n— محب`, 'تم نسخ العبارة بنجاح');
         });
 
         shareQuoteBtn.addEventListener('click', async () => {
             const current = filteredQuotes[currentIndex];
             if (!current) return;
-            const payload = `${current.text}\n— منى | نجمة الشمال (2004)`;
+            const payload = `${current.text}\n— محب`;
             if (navigator.share) {
                 try {
                     await navigator.share({ title: 'رسالة إلى منى', text: payload });
                     return;
-                } catch {}
+                } catch (err) { if (err.name === 'AbortError') return; }
             }
             copyText(payload, 'تم نسخ العبارة للمشاركة');
         });
 
         copyDailyBtn.addEventListener('click', () => {
-            copyText(`${dailyQuoteEl.textContent}\n— رسالة اليوم إلى منى (2004)`, 'تم نسخ رسالة اليوم');
+            copyText(`${dailyQuoteEl.textContent}\n— محب`, 'تم نسخ رسالة اليوم');
         });
 
         /* الرسالة السرية */
-        headerNameTrigger.addEventListener('click', () => {
-            secretClicks = SECRET_REQUIRED_CLICKS;
-            writeStorage('mona_pro_secret_clicks', String(secretClicks));
-            updateSecretUI();
-            openSecretModal();
-        });
+        headerNameTrigger.addEventListener('click', () => openSecretBtn.click());
 
         openSecretBtn.addEventListener('click', () => {
             if (secretClicks >= SECRET_REQUIRED_CLICKS) {
@@ -1368,7 +1365,7 @@
         });
 
         copySecretBtn.addEventListener('click', () => {
-            copyText('مهما طال التعب ومهما باعدت الأيام، يظل حضوركِ في بالي أهدأ مكان وأجمل ذكرى. لا تحتاجين أن تثبتي شيئاً لأحد؛ حضوركِ وصدقكِ يكفيان.\n— منى • نجمة الشمال', 'تم نسخ الرسالة السرية');
+            copyText('مهما طال التعب ومهما باعدت الأيام، يظل حضوركِ في بالي أهدأ مكان وأجمل ذكرى. لا تحتاجين أن تثبتي شيئاً لأحد؛ حضوركِ وصدقكِ يكفيان.\n— محب', 'تم نسخ الرسالة السرية');
         });
 
         function resetAutoProgress() {
@@ -1529,7 +1526,7 @@
                 const item = allQuotes.find(q => q.id === id);
                 return item ? `${i + 1}. [${item.catLabel}] ${item.text}` : '';
             }).filter(Boolean);
-            copyText(`رسائل منى المحفوظة (2004)\n\n${lines.join('\n\n')}`, 'تم نسخ جميع المفضلة للتصدير');
+            copyText(`رسائل منى المحفوظة (2004)\n\n${lines.join('\n\n')}\n\n— محب`, 'تم نسخ جميع المفضلة للتصدير');
         });
 
         openFavsBtn.addEventListener('click', () => {
@@ -1589,31 +1586,35 @@
                 giftDate.textContent,
                 '',
                 giftQuoteText.textContent,
-                note ? `\nملاحظة: ${note}` : ''
+                note ? `\nملاحظة: ${note}` : '',
+                '— محب'
             ].join('\n');
             copyText(text, 'تم نسخ نص بطاقة الإهداء');
         });
         shareGiftBtn.addEventListener('click', async () => {
             const note = giftNoteInput.value.trim();
-            const payload = `منى — نجمة الشمال (2004)\n\n${giftQuoteText.textContent}${note ? `\n\n${note}` : ''}`;
+            const payload = `منى — نجمة الشمال (2004)\n\n${giftQuoteText.textContent}${note ? `\n\n${note}` : ''}\n\n— محب`;
             if (navigator.share) {
                 try {
                     await navigator.share({ title: 'إهداء إلى منى', text: payload });
                     return;
-                } catch {}
+                } catch (err) { if (err.name === 'AbortError') return; }
             }
             copyText(payload, 'تم نسخ الإهداء للمشاركة');
         });
 
         /* دعم السحب باللمس للموبايل */
         let touchStartX = 0;
+        let touchStartY = 0;
         quoteCard.addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
         }, { passive: true });
 
         quoteCard.addEventListener('touchend', (e) => {
             const dx = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(dx) > 65) {
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
                 if (dx < 0) goNext();
                 else goPrev();
             }
@@ -1639,6 +1640,7 @@
             const isModalOpen = !favsModal.classList.contains('hidden') || !giftModal.classList.contains('hidden') || !secretModal.classList.contains('hidden') || !isWelcomeClosed;
             if (isModalOpen) return;
             if (e.code === 'Space') {
+                if (activeTag === 'BUTTON') return;
                 e.preventDefault();
                 goNext();
             } else if (e.key === 'ArrowLeft') {
@@ -1723,9 +1725,10 @@
         });
 
         window.addEventListener('resize', () => {
+            const widthChanged = window.innerWidth !== width;
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
-            initParticles();
+            if (widthChanged) initParticles();
         });
 
         window.addEventListener('DOMContentLoaded', () => {
